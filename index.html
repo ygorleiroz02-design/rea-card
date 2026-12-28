@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>reA - Portfolio</title>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'IBM Plex Mono', monospace;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 0 24px;
+      color: #e8e4da;
+      background-color: #090806;
+      background-image:
+        radial-gradient(rgba(232, 199, 102, 0.16) 1.2px, transparent 1.2px),
+        radial-gradient(circle at 50% 0%, rgba(212, 165, 55, 0.24) 0%, transparent 58%),
+        linear-gradient(180deg, #352811 0%, #17130b 34%, #090806 75%, #000000 100%);
+      background-size: 36px 36px, 100% 100%, 100% 100%;
+      background-attachment: fixed;
+    }
+
+    .card {
+      position: relative;
+      width: 100%;
+      max-width: 720px;
+      min-height: 100vh;
+      background-color: #23201b;
+      border-top-left-radius: 52px;
+      border-top-right-radius: 52px;
+      border: 1px solid rgba(232, 199, 102, 0.16);
+      border-bottom: none;
+      padding: 36px 30px 64px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 28px 90px rgba(0, 0, 0, 0.85);
+    }
+
+    #meshCanvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .page-fade {
+      position: fixed;
+      inset: 0;
+      background-color: #050403;
+      opacity: 0;
+      pointer-events: none;
+      z-index: 9999;
+      transition: opacity 0.3s ease;
+    }
+
+    .page-fade.active {
+      opacity: 1;
+      pointer-events: all;
+    }
+
+    .inner-frame {
+      position: relative;
+      z-index: 1;
+      flex: 1;
+      border: 1px solid rgba(232, 199, 102, 0.1);
+      border-radius: 38px;
+      padding: 64px 56px 52px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .page {
+      display: none;
+      flex-direction: column;
+      flex: 1;
+      opacity: 0;
+      transform: translateY(6px);
+      transition: opacity 0.35s ease, transform 0.35s ease;
+    }
+
+    .page.active {
+      display: flex;
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .avatar {
+      width: 124px;
+      height: 124px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid rgba(232, 199, 102, 0.55);
+      margin-bottom: 44px;
+      background-color: #2f291f;
+      box-shadow: 0 0 28px rgba(212, 175, 55, 0.18);
+    }
+
+    .avatar.small {
+      width: 98px;
+      height: 98px;
+      margin-bottom: 34px;
+    }
+
+    .tagline {
+      font-size: 16px;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: #d6c28c;
+      margin-bottom: 24px;
+    }
+
+    .title {
+      font-size: 62px;
+      font-weight: 400;
+      color: #f6f2e8;
+      margin-bottom: 34px;
+      letter-spacing: 0.04em;
+    }
+
+    .bio {
+      font-size: 19px;
+      line-height: 1.9;
+      color: #c7c0b0;
+      margin-bottom: 56px;
+      max-width: 46ch;
+    }
+
+    .portfolio-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      width: fit-content;
+      padding: 18px 32px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #6e531b 0%, #c69f42 58%, #f6edd4 100%);
+      color: #ffffff;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 18px;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+
+    .portfolio-btn:hover {
+      opacity: 0.94;
+      transform: translateY(-1px);
+    }
+
+    .globe-icon {
+      width: 20px;
+      height: 20px;
+      stroke: #1d1912;
+      fill: none;
+    }
+
+    .divider {
+      height: 1px;
+      background-color: rgba(232, 199, 102, 0.14);
+      margin: 68px 0 46px;
+      width: 100%;
+    }
+
+    .star-icon {
+      color: #f0d175;
+      font-size: 28px;
+      line-height: 1;
+    }
+
+    .portfolio-intro {
+      font-size: 18px;
+      line-height: 1.85;
+      color: #c7c0b0;
+      margin-bottom: 36px;
+      max-width: 46ch;
+    }
+
+    .section-heading {
+      font-size: 18px;
+      color: #f0d175;
+      margin-top: 30px;
+      margin-bottom: 16px;
+    }
+
+    .position-item {
+      font-size: 18px;
+      line-height: 1.75;
+      color: #c7c0b0;
+      margin-bottom: 22px;
+    }
+
+    .position-item span {
+      display: block;
+    }
+
+    .home-link {
+      display: inline-block;
+      margin-top: 18px;
+      font-size: 18px;
+      color: #f6f2e8;
+      text-decoration: underline;
+      cursor: pointer;
+      background: none;
+      border: none;
+      font-family: inherit;
+      padding: 0;
+      text-align: left;
+    }
+
+    .home-link:hover {
+      color: #f0d175;
+    }
+
+    @media (max-width: 760px) {
+      body {
+        padding: 0;
+      }
+
+      .card {
+        border-radius: 0;
+        border-left: none;
+        border-right: none;
+        padding: 22px 16px 40px;
+      }
+
+      .inner-frame {
+        padding: 36px 24px 32px;
+        border-radius: 28px;
+      }
+
+      .title {
+        font-size: 44px;
+      }
+
+      .bio,
+      .portfolio-btn,
+      .portfolio-intro,
+      .section-heading,
+      .position-item,
+      .home-link {
+        font-size: 15px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="page-fade" id="pageFade" aria-hidden="true"></div>
+
+  <main class="card" id="mainCard">
+    <canvas id="meshCanvas"></canvas>
+
+    <div class="inner-frame">
+
+      <!-- HOME -->
+      <section class="page active" id="homePage">
+        <img src="https://i.pinimg.com/736x/eb/a0/e7/eba0e70d3d057c2ab84536cbfa113d90.jpg" alt="reA" class="avatar">
+
+        <p class="tagline">MODERATOR AND TESTER</p>
+        <h1 class="title">reA</h1>
+
+        <p class="bio">
+          Portuguese moderator with extensive experience in moderation, lead testing, and lead planning/concept team.<br>
+          Click the icon below to know more about my experiences.
+        </p>
+
+        <button class="portfolio-btn" type="button" onclick="openPage('portfolio')">
+          Portfolio
+          <svg class="globe-icon" viewBox="0 0 24 24" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="2" y1="12" x2="22" y2="12"></line>
+            <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+          </svg>
+        </button>
+
+        <div class="divider"></div>
+
+        <div class="star-icon">★</div>
+      </section>
+
+      <!-- PORTFOLIO -->
+      <section class="page" id="portfolioPage">
+        <img src="https://i.pinimg.com/736x/eb/a0/e7/eba0e70d3d057c2ab84536cbfa113d90.jpg" alt="reA" class="avatar small">
+
+        <h1 class="title">reA</h1>
+
+        <p class="portfolio-intro">
+          All the positions mentioned below can be questioned by anyone.<br>
+          If you have any questions about them, please dm me.
+        </p>
+
+        <div class="section-heading">Current Staff Positions:</div>
+        <div class="position-item">
+          <span>Anime Power 2</span>
+          <span>Position: Trial Mod</span>
+        </div>
+
+        <div class="section-heading">Past Staff Positions:</div>
+        <div class="position-item">
+          <span>Anime Power 1</span>
+          <span>Position: Moderator</span>
+        </div>
+        <div class="position-item">
+          <span>Anime Geek</span>
+          <span>Position: Admin</span>
+        </div>
+
+        <button class="home-link" type="button" onclick="openPage('home')">Go To Home</button>
+
+        <div class="divider"></div>
+      </section>
+
+    </div>
+  </main>
+
+  <script>
+    let isTransitioning = false;
+
+    function openPage(pageName) {
+      if (isTransitioning) return;
+
+      const home = document.getElementById('homePage');
+      const portfolio = document.getElementById('portfolioPage');
+      const fade = document.getElementById('pageFade');
+
+      const target = pageName === 'portfolio' ? portfolio : home;
+      const current = pageName === 'portfolio' ? home : portfolio;
+
+      if (target.classList.contains('active')) return;
+      isTransitioning = true;
+
+      fade.classList.add('active');
+
+      setTimeout(() => {
+        current.classList.remove('active');
+        target.classList.add('active');
+        window.scrollTo({ top: 0, behavior: 'instant' });
+        resizeCanvas();
+
+        requestAnimationFrame(() => {
+          requestAnimationFrame(() => {
+            fade.classList.remove('active');
+            setTimeout(() => {
+              isTransitioning = false;
+            }, 320);
+          });
+        });
+      }, 280);
+    }
+
+    const card = document.getElementById('mainCard');
+    const canvas = document.getElementById('meshCanvas');
+    const ctx = canvas.getContext('2d');
+
+    let width = 0;
+    let height = 0;
+    const points = [];
+    const numPoints = 48;
+    const maxDist = 230;
+
+    function initPoints() {
+      points.length = 0;
+      for (let i = 0; i < numPoints; i++) {
+        points.push({
+          x: Math.random() * width,
+          y: Math.random() * height,
+          vx: (Math.random() - 0.5) * 0.34,
+          vy: (Math.random() - 0.5) * 0.34
+        });
+      }
+    }
+
+    function resizeCanvas() {
+      width = canvas.width = card.offsetWidth;
+      height = canvas.height = card.offsetHeight;
+      if (points.length === 0) initPoints();
+    }
+
+    function animateMesh() {
+      ctx.clearRect(0, 0, width, height);
+
+      for (let i = 0; i < points.length; i++) {
+        const p = points[i];
+        p.x += p.vx;
+        p.y += p.vy;
+
+        if (p.x <= 0 || p.x >= width) p.vx *= -1;
+        if (p.y <= 0 || p.y >= height) p.vy *= -1;
+
+        for (let j = i + 1; j < points.length; j++) {
+          const p2 = points[j];
+          const dx = p.x - p2.x;
+          const dy = p.y - p2.y;
+          const dist = Math.hypot(dx, dy);
+
+          if (dist < maxDist) {
+            const alpha = (1 - dist / maxDist) * 0.28;
+            ctx.strokeStyle = `rgba(232, 199, 102, ${alpha})`;
+            ctx.lineWidth = 1.1;
+            ctx.beginPath();
+            ctx.moveTo(p.x, p.y);
+            ctx.lineTo(p2.x, p2.y);
+            ctx.stroke();
+          }
+        }
+
+        ctx.fillStyle = 'rgba(232, 199, 102, 0.3)';
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, 1.6, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      requestAnimationFrame(animateMesh);
+    }
+
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+    animateMesh();
+  </script>
+
+</body>
+</html>
