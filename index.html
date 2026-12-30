@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Y - Portfolio</title>
+  <title>Y</title>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
   <style>
     * {
@@ -12,42 +12,39 @@
       padding: 0;
     }
 
+    :root {
+      --bg-card: #161d26;
+      --line-soft: rgba(145, 198, 235, 0.12);
+      --text: #e4edf5;
+      --bright: #f2f7fc;
+      --muted: #b7c6d4;
+      --accent: #9fd0f5;
+      --accent-mid: #5b93c4;
+      --accent-dark: #284c6e;
+    }
+
+    html,
     body {
-      font-family: 'IBM Plex Mono', monospace;
+      width: 100%;
       min-height: 100vh;
-      display: flex;
-      justify-content: center;
-      align-items: flex-start;
-      padding: 0 24px;
-      color: #e4edf5;
-      background-color: #060a10;
-      background-image:
-        radial-gradient(rgba(130, 184, 224, 0.16) 1.2px, transparent 1.2px),
-        radial-gradient(circle at 50% 0%, rgba(77, 134, 184, 0.28) 0%, transparent 58%),
-        linear-gradient(180deg, #1b3147 0%, #0d1722 36%, #060a10 76%, #030508 100%);
-      background-size: 36px 36px, 100% 100%, 100% 100%;
-      background-attachment: fixed;
+      background-color: var(--bg-card);
+      color: var(--text);
+      font-family: 'IBM Plex Mono', monospace;
     }
 
     .card {
       position: relative;
       width: 100%;
-      max-width: 720px;
       min-height: 100vh;
-      background-color: #161d26;
-      border-top-left-radius: 52px;
-      border-top-right-radius: 52px;
-      border: 1px solid rgba(145, 198, 235, 0.18);
-      border-bottom: none;
-      padding: 36px 30px 64px;
+      background-color: var(--bg-card);
       display: flex;
-      flex-direction: column;
+      justify-content: center;
+      align-items: flex-start;
       overflow: hidden;
-      box-shadow: 0 28px 90px rgba(0, 0, 0, 0.85);
     }
 
     #meshCanvas {
-      position: absolute;
+      position: fixed;
       inset: 0;
       width: 100%;
       height: 100%;
@@ -58,7 +55,7 @@
     .page-fade {
       position: fixed;
       inset: 0;
-      background-color: #04070c;
+      background-color: #0b1016;
       opacity: 0;
       pointer-events: none;
       z-index: 9999;
@@ -70,195 +67,293 @@
       pointer-events: all;
     }
 
-    .inner-frame {
+    .wrap {
       position: relative;
       z-index: 1;
-      flex: 1;
-      border: 1px solid rgba(145, 198, 235, 0.11);
-      border-radius: 38px;
-      padding: 64px 56px 52px;
+      width: 100%;
+      max-width: 720px;
+      padding: 0 32px 56px;
       display: flex;
       flex-direction: column;
+    }
+
+    .banner-wrap {
+      position: relative;
+      width: calc(100% + 64px);
+      margin: 0 -32px -44px;
+      height: 220px;
+      overflow: hidden;
+    }
+
+    .banner-video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 25%;
+      display: block;
+      filter: saturate(1.06) contrast(1.04);
+    }
+
+    .banner-wrap::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        180deg,
+        rgba(22, 29, 38, 0.12) 0%,
+        rgba(22, 29, 38, 0.55) 60%,
+        var(--bg-card) 100%
+      );
+      pointer-events: none;
+    }
+
+    .top {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 20px;
+      padding-bottom: 26px;
+      border-bottom: 1px solid var(--line-soft);
+    }
+
+    .who {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .avatar {
+      width: 84px;
+      height: 84px;
+      border-radius: 999px;
+      object-fit: cover;
+      object-position: center 15%;
+      border: 3px solid var(--bg-card);
+      outline: 2px solid rgba(145, 198, 235, 0.65);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55);
+      flex-shrink: 0;
+    }
+
+    .title-y {
+      width: 46px;
+      height: 48px;
+      display: block;
+      filter: blur(0.85px) drop-shadow(0 0 8px rgba(154, 162, 171, 0.28));
+      user-select: none;
+      margin-bottom: 4px;
+    }
+
+    .role-line {
+      font-size: 13px;
+      color: #9ec5e3;
+    }
+
+    .nav {
+      display: flex;
+      gap: 18px;
+    }
+
+    .nav-btn {
+      background: none;
+      border: none;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 13px;
+      cursor: pointer;
+      padding: 4px 0;
+      position: relative;
+    }
+
+    .nav-btn.active {
+      color: var(--bright);
+    }
+
+    .nav-btn.active::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -2px;
+      height: 1.5px;
+      background: var(--accent);
     }
 
     .page {
       display: none;
-      flex-direction: column;
-      flex: 1;
       opacity: 0;
       transform: translateY(6px);
       transition: opacity 0.35s ease, transform 0.35s ease;
+      padding-top: 34px;
     }
 
     .page.active {
-      display: flex;
+      display: block;
       opacity: 1;
       transform: translateY(0);
     }
 
-    .avatar {
-      width: 124px;
-      height: 124px;
-      border-radius: 50%;
-      object-fit: cover;
-      object-position: center 15%;
-      border: 2px solid rgba(145, 198, 235, 0.65);
-      margin-bottom: 44px;
-      background-color: #1f2b38;
-      box-shadow: 0 0 28px rgba(92, 155, 212, 0.24);
-    }
-
-    .avatar.small {
-      width: 98px;
-      height: 98px;
-      margin-bottom: 34px;
-    }
-
-    .tagline {
-      font-size: 16px;
-      letter-spacing: 0.24em;
-      text-transform: uppercase;
-      color: #9ec5e3;
-      margin-bottom: 24px;
-    }
-
-    /* Emblema Y em SVG com desfoque suave inspirado na referência */
-    .title-wrap {
-      margin-bottom: 34px;
-      line-height: 0;
-    }
-
-    .title-y {
-      width: 78px;
-      height: 82px;
-      display: block;
-      filter: blur(0.9px) drop-shadow(0 0 8px rgba(154, 162, 171, 0.28));
-      user-select: none;
-    }
-
     .bio {
-      font-size: 19px;
+      font-size: 16px;
       line-height: 1.9;
-      color: #b7c6d4;
-      margin-bottom: 56px;
-      max-width: 46ch;
+      color: var(--text);
+      max-width: 54ch;
+    }
+
+    .bio-sub {
+      margin-top: 14px;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .now-strip {
+      margin-top: 28px;
+      padding-left: 16px;
+      border-left: 2px solid rgba(159, 208, 245, 0.45);
+      font-size: 13px;
+      line-height: 1.7;
+      color: var(--muted);
+    }
+
+    .now-strip strong {
+      color: var(--bright);
+      font-weight: 500;
+    }
+
+    .actions {
+      margin-top: 34px;
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
     }
 
     .portfolio-btn {
       display: inline-flex;
       align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      width: fit-content;
-      padding: 18px 32px;
+      gap: 12px;
+      padding: 14px 26px;
       border-radius: 999px;
-      background: linear-gradient(90deg, #284c6e 0%, #5b93c4 58%, #dcecf8 100%);
+      background: linear-gradient(90deg, var(--accent-dark) 0%, var(--accent-mid) 58%, #dcecf8 100%);
       color: #ffffff;
-      font-family: 'IBM Plex Mono', monospace;
-      font-size: 18px;
+      font-family: inherit;
+      font-size: 15px;
       border: none;
       cursor: pointer;
       transition: transform 0.15s ease, opacity 0.15s ease;
     }
 
     .portfolio-btn:hover {
-      opacity: 0.94;
+      opacity: 0.95;
       transform: translateY(-1px);
     }
 
     .globe-icon {
-      width: 20px;
-      height: 20px;
+      width: 18px;
+      height: 18px;
       stroke: #111922;
       fill: none;
     }
 
-    .divider {
-      height: 1px;
-      background-color: rgba(145, 198, 235, 0.16);
-      margin: 68px 0 46px;
-      width: 100%;
+    .note {
+      font-size: 14px;
+      line-height: 1.8;
+      color: var(--muted);
+      max-width: 54ch;
+      margin-bottom: 30px;
+    }
+
+    .history-list {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .history-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 16px;
+      padding: 18px 0;
+      border-top: 1px solid var(--line-soft);
+    }
+
+    .history-row:last-child {
+      border-bottom: 1px solid var(--line-soft);
+    }
+
+    .server {
+      font-size: 16px;
+      color: var(--bright);
+    }
+
+    .pos {
+      font-size: 14px;
+      color: var(--muted);
+      text-align: right;
+    }
+
+    .tag-now {
+      color: var(--accent);
+      font-size: 12px;
+      margin-left: 8px;
+    }
+
+    .back-link {
+      margin-top: 28px;
+      background: none;
+      border: none;
+      color: var(--bright);
+      font-family: inherit;
+      font-size: 14px;
+      text-decoration: underline;
+      cursor: pointer;
+    }
+
+    .back-link:hover {
+      color: var(--accent);
+    }
+
+    .foot {
+      margin-top: 44px;
+      padding-top: 18px;
+      border-top: 1px solid var(--line-soft);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      color: #9ec5e3;
     }
 
     .star-icon {
-      color: #9fd0f5;
-      font-size: 28px;
+      color: var(--accent);
+      font-size: 18px;
       line-height: 1;
     }
 
-    .portfolio-intro {
-      font-size: 18px;
-      line-height: 1.85;
-      color: #b7c6d4;
-      margin-bottom: 36px;
-      max-width: 46ch;
-    }
-
-    .section-heading {
-      font-size: 18px;
-      color: #9fd0f5;
-      margin-top: 30px;
-      margin-bottom: 16px;
-    }
-
-    .position-item {
-      font-size: 18px;
-      line-height: 1.75;
-      color: #b7c6d4;
-      margin-bottom: 22px;
-    }
-
-    .position-item span {
-      display: block;
-    }
-
-    .home-link {
-      display: inline-block;
-      margin-top: 18px;
-      font-size: 18px;
-      color: #f2f7fc;
-      text-decoration: underline;
-      cursor: pointer;
-      background: none;
-      border: none;
-      font-family: inherit;
-      padding: 0;
-      text-align: left;
-    }
-
-    .home-link:hover {
-      color: #9fd0f5;
-    }
-
-    @media (max-width: 760px) {
-      body {
-        padding: 0;
+    @media (max-width: 620px) {
+      .wrap {
+        padding: 0 22px 44px;
       }
 
-      .card {
-        border-radius: 0;
-        border-left: none;
-        border-right: none;
-        padding: 22px 16px 40px;
+      .banner-wrap {
+        width: calc(100% + 44px);
+        margin: 0 -22px -38px;
+        height: 180px;
       }
 
-      .inner-frame {
-        padding: 36px 24px 32px;
-        border-radius: 28px;
+      .top {
+        flex-direction: column;
+        align-items: flex-start;
       }
 
-      .title-y {
-        width: 64px;
-        height: 68px;
+      .history-row {
+        flex-direction: column;
+        gap: 4px;
       }
 
-      .bio,
-      .portfolio-btn,
-      .portfolio-intro,
-      .section-heading,
-      .position-item,
-      .home-link {
-        font-size: 15px;
+      .pos {
+        text-align: left;
       }
     }
   </style>
@@ -270,80 +365,88 @@
   <main class="card" id="mainCard">
     <canvas id="meshCanvas"></canvas>
 
-    <div class="inner-frame">
+    <div class="wrap">
+      <div class="banner-wrap" aria-hidden="true">
+        <video class="banner-video" autoplay muted loop playsinline preload="metadata">
+          <source src="banner.mp4" type="video/mp4">
+        </video>
+      </div>
+
+      <header class="top">
+        <div class="who">
+          <img src="https://i.pinimg.com/736x/5f/c7/af/5fc7af4745ad3f725b721e2828efb470.jpg" alt="Y" class="avatar">
+          <div>
+            <svg class="title-y" viewBox="0 0 100 105" role="img" aria-label="Y">
+              <path
+                fill="#979fa8"
+                d="M14 14 L34 14 L38 22 L50 43 L62 22 L66 14 L86 14 L81 24 L61 56 L61 78 L66 86 L50 97 L34 86 L39 78 L39 56 L19 24 Z"
+              />
+            </svg>
+            <p class="role-line">moderator &amp; tester · br</p>
+          </div>
+        </div>
+
+        <nav class="nav" aria-label="Sections">
+          <button class="nav-btn active" id="tabHome" type="button" onclick="openPage('home')">home</button>
+          <button class="nav-btn" id="tabPortfolio" type="button" onclick="openPage('portfolio')">staff</button>
+        </nav>
+      </header>
 
       <!-- HOME -->
       <section class="page active" id="homePage">
-        <img src="https://i.pinimg.com/736x/5f/c7/af/5fc7af4745ad3f725b721e2828efb470.jpg" alt="Y" class="avatar">
-
-        <p class="tagline">MODERATOR AND TESTER</p>
-        <div class="title-wrap">
-          <svg class="title-y" viewBox="0 0 100 105" role="img" aria-label="Y">
-            <path
-              fill="#979fa8"
-              d="M14 14 L34 14 L38 22 L50 43 L62 22 L66 14 L86 14 L81 24 L61 56 L61 78 L66 86 L50 97 L34 86 L39 78 L39 56 L19 24 Z"
-            />
-          </svg>
-        </div>
-
         <p class="bio">
-          Brazilian moderator and tester with experience in community moderation, staff management, and testing.<br>
-          Click the button below to know more about my experiences.
+          Brazilian moderator and tester with solid experience in community moderation, staff coordination, and testing.
+        </p>
+        <p class="bio-sub">
+          If you want to check my past servers or ask about any role, open the portfolio below.
         </p>
 
-        <button class="portfolio-btn" type="button" onclick="openPage('portfolio')">
-          Portfolio
-          <svg class="globe-icon" viewBox="0 0 24 24" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="12" cy="12" r="10"></circle>
-            <line x1="2" y1="12" x2="22" y2="12"></line>
-            <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
-          </svg>
-        </button>
+        <div class="now-strip">
+          <strong>currently:</strong> Trial Mod at Anime Power 2
+        </div>
 
-        <div class="divider"></div>
-
-        <div class="star-icon">★</div>
+        <div class="actions">
+          <button class="portfolio-btn" type="button" onclick="openPage('portfolio')">
+            Portfolio
+            <svg class="globe-icon" viewBox="0 0 24 24" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"></circle>
+              <line x1="2" y1="12" x2="22" y2="12"></line>
+              <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+            </svg>
+          </button>
+        </div>
       </section>
 
       <!-- PORTFOLIO -->
       <section class="page" id="portfolioPage">
-        <img src="https://i.pinimg.com/736x/5f/c7/af/5fc7af4745ad3f725b721e2828efb470.jpg" alt="Y" class="avatar small">
-
-        <div class="title-wrap">
-          <svg class="title-y" viewBox="0 0 100 105" role="img" aria-label="Y">
-            <path
-              fill="#979fa8"
-              d="M14 14 L34 14 L38 22 L50 43 L62 22 L66 14 L86 14 L81 24 L61 56 L61 78 L66 86 L50 97 L34 86 L39 78 L39 56 L19 24 Z"
-            />
-          </svg>
-        </div>
-
-        <p class="portfolio-intro">
-          All the positions mentioned below can be questioned by anyone.<br>
-          If you have any questions about them, please dm me.
+        <p class="note">
+          Any role listed here can be questioned by anyone — if you have questions, just DM me.
         </p>
 
-        <div class="section-heading">Current Staff Positions:</div>
-        <div class="position-item">
-          <span>Anime Power 2</span>
-          <span>Position: Trial Mod</span>
+        <div class="history-list">
+          <div class="history-row">
+            <div class="server">Anime Power 2 <span class="tag-now">current</span></div>
+            <div class="pos">Trial Mod</div>
+          </div>
+
+          <div class="history-row">
+            <div class="server">Anime Power 1</div>
+            <div class="pos">Moderator</div>
+          </div>
+
+          <div class="history-row">
+            <div class="server">Anime Geek</div>
+            <div class="pos">Admin</div>
+          </div>
         </div>
 
-        <div class="section-heading">Past Staff Positions:</div>
-        <div class="position-item">
-          <span>Anime Power 1</span>
-          <span>Position: Moderator</span>
-        </div>
-        <div class="position-item">
-          <span>Anime Geek</span>
-          <span>Position: Admin</span>
-        </div>
-
-        <button class="home-link" type="button" onclick="openPage('home')">Go To Home</button>
-
-        <div class="divider"></div>
+        <button class="back-link" type="button" onclick="openPage('home')">back to home</button>
       </section>
 
+      <footer class="foot">
+        <span>made by y</span>
+        <span class="star-icon">★</span>
+      </footer>
     </div>
   </main>
 
@@ -355,10 +458,13 @@
 
       const home = document.getElementById('homePage');
       const portfolio = document.getElementById('portfolioPage');
+      const tabHome = document.getElementById('tabHome');
+      const tabPortfolio = document.getElementById('tabPortfolio');
       const fade = document.getElementById('pageFade');
 
-      const target = pageName === 'portfolio' ? portfolio : home;
-      const current = pageName === 'portfolio' ? home : portfolio;
+      const isPortfolio = pageName === 'portfolio';
+      const target = isPortfolio ? portfolio : home;
+      const current = isPortfolio ? home : portfolio;
 
       if (target.classList.contains('active')) return;
       isTransitioning = true;
@@ -368,8 +474,11 @@
       setTimeout(() => {
         current.classList.remove('active');
         target.classList.add('active');
+
+        tabHome.classList.toggle('active', !isPortfolio);
+        tabPortfolio.classList.toggle('active', isPortfolio);
+
         window.scrollTo({ top: 0, behavior: 'instant' });
-        resizeCanvas();
 
         requestAnimationFrame(() => {
           requestAnimationFrame(() => {
@@ -382,15 +491,14 @@
       }, 280);
     }
 
-    const card = document.getElementById('mainCard');
     const canvas = document.getElementById('meshCanvas');
     const ctx = canvas.getContext('2d');
 
     let width = 0;
     let height = 0;
     const points = [];
-    const numPoints = 48;
-    const maxDist = 230;
+    const numPoints = 64;
+    const maxDist = 240;
 
     function initPoints() {
       points.length = 0;
@@ -405,8 +513,8 @@
     }
 
     function resizeCanvas() {
-      width = canvas.width = card.offsetWidth;
-      height = canvas.height = card.offsetHeight;
+      width = canvas.width = window.innerWidth;
+      height = canvas.height = window.innerHeight;
       if (points.length === 0) initPoints();
     }
 
@@ -428,7 +536,7 @@
           const dist = Math.hypot(dx, dy);
 
           if (dist < maxDist) {
-            const alpha = (1 - dist / maxDist) * 0.28;
+            const alpha = (1 - dist / maxDist) * 0.24;
             ctx.strokeStyle = `rgba(159, 208, 245, ${alpha})`;
             ctx.lineWidth = 1.1;
             ctx.beginPath();
@@ -438,7 +546,7 @@
           }
         }
 
-        ctx.fillStyle = 'rgba(159, 208, 245, 0.32)';
+        ctx.fillStyle = 'rgba(159, 208, 245, 0.28)';
         ctx.beginPath();
         ctx.arc(p.x, p.y, 1.6, 0, Math.PI * 2);
         ctx.fill();
