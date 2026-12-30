@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -5,6 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Y</title>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+
   <style>
     * {
       box-sizing: border-box;
@@ -14,7 +16,9 @@
 
     :root {
       --bg-card: #161d26;
-      --line-soft: rgba(145, 198, 235, 0.12);
+      --surface: rgba(255, 255, 255, 0.025);
+      --line-soft: rgba(145, 198, 235, 0.14);
+      --line-strong: rgba(145, 198, 235, 0.28);
       --text: #e4edf5;
       --bright: #f2f7fc;
       --muted: #b7c6d4;
@@ -36,20 +40,25 @@
       position: relative;
       width: 100%;
       min-height: 100vh;
+
       background-color: var(--bg-card);
+      background-image:
+        linear-gradient(
+          90deg,
+          rgba(10, 15, 25, 0.82) 0%,
+          rgba(10, 15, 25, 0.65) 50%,
+          rgba(10, 15, 25, 0.82) 100%
+        ),
+        url("https://i.pinimg.com/originals/bb/9a/47/bb9a4725e0e87404e20ed75c85cc0ded.gif");
+
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+
       display: flex;
       justify-content: center;
-      align-items: flex-start;
+      align-items: center;
       overflow: hidden;
-    }
-
-    #meshCanvas {
-      position: fixed;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      pointer-events: none;
-      z-index: 0;
     }
 
     .page-fade {
@@ -72,44 +81,12 @@
       z-index: 1;
       width: 100%;
       max-width: 720px;
-      padding: 0 32px 56px;
+      padding: 48px 32px;
       display: flex;
       flex-direction: column;
     }
 
-    .banner-wrap {
-      position: relative;
-      width: calc(100% + 64px);
-      margin: 0 -32px -44px;
-      height: 220px;
-      overflow: hidden;
-    }
-
-    .banner-video {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center 25%;
-      display: block;
-      filter: saturate(1.06) contrast(1.04);
-    }
-
-    .banner-wrap::after {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(
-        180deg,
-        rgba(22, 29, 38, 0.12) 0%,
-        rgba(22, 29, 38, 0.55) 60%,
-        var(--bg-card) 100%
-      );
-      pointer-events: none;
-    }
-
     .top {
-      position: relative;
-      z-index: 2;
       display: flex;
       align-items: flex-end;
       justify-content: space-between;
@@ -125,14 +102,13 @@
     }
 
     .avatar {
-      width: 84px;
-      height: 84px;
+      width: 82px;
+      height: 82px;
       border-radius: 999px;
       object-fit: cover;
       object-position: center 15%;
-      border: 3px solid var(--bg-card);
-      outline: 2px solid rgba(145, 198, 235, 0.65);
-      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55);
+      border: 2px solid rgba(145, 198, 235, 0.6);
+      box-shadow: 0 0 24px rgba(92, 155, 212, 0.2);
       flex-shrink: 0;
     }
 
@@ -261,42 +237,72 @@
       line-height: 1.8;
       color: var(--muted);
       max-width: 54ch;
-      margin-bottom: 30px;
+      margin-bottom: 28px;
+    }
+
+    .dc-handle {
+      color: var(--bright);
+      font-weight: 500;
+    }
+
+    .staff-groups {
+      display: flex;
+      flex-direction: column;
+      gap: 26px;
+    }
+
+    .staff-group-label {
+      font-size: 12px;
+      letter-spacing: 0.12em;
+      text-transform: lowercase;
+      color: var(--accent);
+      margin-bottom: 10px;
     }
 
     .history-list {
       display: flex;
       flex-direction: column;
+      gap: 10px;
     }
 
     .history-row {
       display: flex;
       justify-content: space-between;
-      align-items: baseline;
+      align-items: center;
       gap: 16px;
-      padding: 18px 0;
-      border-top: 1px solid var(--line-soft);
+      padding: 16px 20px;
+      border-radius: 14px;
+      border: 1px solid var(--line-soft);
+      background: var(--surface);
+      backdrop-filter: blur(4px);
     }
 
-    .history-row:last-child {
-      border-bottom: 1px solid var(--line-soft);
+    .history-row.current {
+      border-color: var(--line-strong);
+      background: rgba(91, 147, 196, 0.08);
     }
 
     .server {
-      font-size: 16px;
+      font-size: 15px;
       color: var(--bright);
+      display: flex;
+      align-items: center;
+      gap: 10px;
     }
 
     .pos {
-      font-size: 14px;
+      font-size: 13px;
       color: var(--muted);
       text-align: right;
     }
 
     .tag-now {
       color: var(--accent);
-      font-size: 12px;
-      margin-left: 8px;
+      font-size: 11px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      border: 1px solid rgba(159, 208, 245, 0.35);
+      background: rgba(40, 76, 110, 0.35);
     }
 
     .back-link {
@@ -314,32 +320,13 @@
       color: var(--accent);
     }
 
-    .foot {
-      margin-top: 44px;
-      padding-top: 18px;
-      border-top: 1px solid var(--line-soft);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 12px;
-      color: #9ec5e3;
-    }
-
-    .star-icon {
-      color: var(--accent);
-      font-size: 18px;
-      line-height: 1;
-    }
-
     @media (max-width: 620px) {
-      .wrap {
-        padding: 0 22px 44px;
+      .card {
+        align-items: flex-start;
       }
 
-      .banner-wrap {
-        width: calc(100% + 44px);
-        margin: 0 -22px -38px;
-        height: 180px;
+      .wrap {
+        padding: 32px 22px;
       }
 
       .top {
@@ -349,7 +336,8 @@
 
       .history-row {
         flex-direction: column;
-        gap: 4px;
+        align-items: flex-start;
+        gap: 6px;
       }
 
       .pos {
@@ -358,31 +346,36 @@
     }
   </style>
 </head>
+
 <body>
 
   <div class="page-fade" id="pageFade" aria-hidden="true"></div>
 
   <main class="card" id="mainCard">
-    <canvas id="meshCanvas"></canvas>
 
     <div class="wrap">
-      <div class="banner-wrap" aria-hidden="true">
-        <video class="banner-video" autoplay muted loop playsinline preload="metadata">
-          <source src="banner.mp4" type="video/mp4">
-        </video>
-      </div>
 
       <header class="top">
+
         <div class="who">
-          <img src="https://i.pinimg.com/736x/5f/c7/af/5fc7af4745ad3f725b721e2828efb470.jpg" alt="Y" class="avatar">
+
+          <img
+            src="https://i.pinimg.com/736x/5f/c7/af/5fc7af4745ad3f725b721e2828efb470.jpg"
+            alt="Y"
+            class="avatar"
+          >
+
           <div>
+
             <svg class="title-y" viewBox="0 0 100 105" role="img" aria-label="Y">
               <path
                 fill="#979fa8"
                 d="M14 14 L34 14 L38 22 L50 43 L62 22 L66 14 L86 14 L81 24 L61 56 L61 78 L66 86 L50 97 L34 86 L39 78 L39 56 L19 24 Z"
               />
             </svg>
+
             <p class="role-line">moderator &amp; tester · br</p>
+
           </div>
         </div>
 
@@ -390,13 +383,16 @@
           <button class="nav-btn active" id="tabHome" type="button" onclick="openPage('home')">home</button>
           <button class="nav-btn" id="tabPortfolio" type="button" onclick="openPage('portfolio')">staff</button>
         </nav>
+
       </header>
 
       <!-- HOME -->
       <section class="page active" id="homePage">
+
         <p class="bio">
           Brazilian moderator and tester with solid experience in community moderation, staff coordination, and testing.
         </p>
+
         <p class="bio-sub">
           If you want to check my past servers or ask about any role, open the portfolio below.
         </p>
@@ -406,48 +402,83 @@
         </div>
 
         <div class="actions">
+
           <button class="portfolio-btn" type="button" onclick="openPage('portfolio')">
+
             Portfolio
+
             <svg class="globe-icon" viewBox="0 0 24 24" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
               <circle cx="12" cy="12" r="10"></circle>
               <line x1="2" y1="12" x2="22" y2="12"></line>
               <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
             </svg>
+
           </button>
+
         </div>
+
       </section>
 
       <!-- PORTFOLIO -->
       <section class="page" id="portfolioPage">
+
         <p class="note">
-          Any role listed here can be questioned by anyone — if you have questions, just DM me.
+          Got questions about any of these? Hit me up on Discord at <span class="dc-handle">truly.aspect</span>.
         </p>
 
-        <div class="history-list">
-          <div class="history-row">
-            <div class="server">Anime Power 2 <span class="tag-now">current</span></div>
-            <div class="pos">Trial Mod</div>
+        <div class="staff-groups">
+
+          <div>
+
+            <div class="staff-group-label">current</div>
+
+            <div class="history-list">
+
+              <div class="history-row current">
+
+                <div class="server">
+                  Anime Power 2
+                  <span class="tag-now">current</span>
+                </div>
+
+                <div class="pos">Trial Mod</div>
+
+              </div>
+
+            </div>
+
           </div>
 
-          <div class="history-row">
-            <div class="server">Anime Power 1</div>
-            <div class="pos">Moderator</div>
+          <div>
+
+            <div class="staff-group-label">past</div>
+
+            <div class="history-list">
+
+              <div class="history-row">
+                <div class="server">Anime Power</div>
+                <div class="pos">Moderator</div>
+              </div>
+
+              <div class="history-row">
+                <div class="server">Anime Geek</div>
+                <div class="pos">Admin</div>
+              </div>
+
+            </div>
+
           </div>
 
-          <div class="history-row">
-            <div class="server">Anime Geek</div>
-            <div class="pos">Admin</div>
-          </div>
         </div>
 
-        <button class="back-link" type="button" onclick="openPage('home')">back to home</button>
+        <button class="back-link" type="button" onclick="openPage('home')">
+          back to home
+        </button>
+
       </section>
 
-      <footer class="foot">
-        <span>made by y</span>
-        <span class="star-icon">★</span>
-      </footer>
     </div>
+
   </main>
 
   <script>
@@ -467,11 +498,13 @@
       const current = isPortfolio ? home : portfolio;
 
       if (target.classList.contains('active')) return;
+
       isTransitioning = true;
 
       fade.classList.add('active');
 
       setTimeout(() => {
+
         current.classList.remove('active');
         target.classList.add('active');
 
@@ -481,83 +514,21 @@
         window.scrollTo({ top: 0, behavior: 'instant' });
 
         requestAnimationFrame(() => {
+
           requestAnimationFrame(() => {
+
             fade.classList.remove('active');
+
             setTimeout(() => {
               isTransitioning = false;
             }, 320);
+
           });
+
         });
+
       }, 280);
     }
-
-    const canvas = document.getElementById('meshCanvas');
-    const ctx = canvas.getContext('2d');
-
-    let width = 0;
-    let height = 0;
-    const points = [];
-    const numPoints = 64;
-    const maxDist = 240;
-
-    function initPoints() {
-      points.length = 0;
-      for (let i = 0; i < numPoints; i++) {
-        points.push({
-          x: Math.random() * width,
-          y: Math.random() * height,
-          vx: (Math.random() - 0.5) * 0.34,
-          vy: (Math.random() - 0.5) * 0.34
-        });
-      }
-    }
-
-    function resizeCanvas() {
-      width = canvas.width = window.innerWidth;
-      height = canvas.height = window.innerHeight;
-      if (points.length === 0) initPoints();
-    }
-
-    function animateMesh() {
-      ctx.clearRect(0, 0, width, height);
-
-      for (let i = 0; i < points.length; i++) {
-        const p = points[i];
-        p.x += p.vx;
-        p.y += p.vy;
-
-        if (p.x <= 0 || p.x >= width) p.vx *= -1;
-        if (p.y <= 0 || p.y >= height) p.vy *= -1;
-
-        for (let j = i + 1; j < points.length; j++) {
-          const p2 = points[j];
-          const dx = p.x - p2.x;
-          const dy = p.y - p2.y;
-          const dist = Math.hypot(dx, dy);
-
-          if (dist < maxDist) {
-            const alpha = (1 - dist / maxDist) * 0.24;
-            ctx.strokeStyle = `rgba(159, 208, 245, ${alpha})`;
-            ctx.lineWidth = 1.1;
-            ctx.beginPath();
-            ctx.moveTo(p.x, p.y);
-            ctx.lineTo(p2.x, p2.y);
-            ctx.stroke();
-          }
-        }
-
-        ctx.fillStyle = 'rgba(159, 208, 245, 0.28)';
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, 1.6, 0, Math.PI * 2);
-        ctx.fill();
-      }
-
-      requestAnimationFrame(animateMesh);
-    }
-
-    window.addEventListener('resize', resizeCanvas);
-    resizeCanvas();
-    animateMesh();
   </script>
 
 </body>
