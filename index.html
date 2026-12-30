@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>reA - Portfolio</title>
+  <title>Y - Portfolio</title>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
   <style>
     * {
@@ -122,12 +122,18 @@
       margin-bottom: 24px;
     }
 
-    .title {
-      font-size: 62px;
-      font-weight: 400;
-      color: #f2f7fc;
+    /* Emblema Y em SVG com desfoque suave inspirado na referência */
+    .title-wrap {
       margin-bottom: 34px;
-      letter-spacing: 0.04em;
+      line-height: 0;
+    }
+
+    .title-y {
+      width: 78px;
+      height: 82px;
+      display: block;
+      filter: blur(0.9px) drop-shadow(0 0 8px rgba(154, 162, 171, 0.28));
+      user-select: none;
     }
 
     .bio {
@@ -241,8 +247,9 @@
         border-radius: 28px;
       }
 
-      .title {
-        font-size: 44px;
+      .title-y {
+        width: 64px;
+        height: 68px;
       }
 
       .bio,
@@ -267,10 +274,17 @@
 
       <!-- HOME -->
       <section class="page active" id="homePage">
-        <img src="https://i.pinimg.com/736x/5f/c7/af/5fc7af4745ad3f725b721e2828efb470.jpg" alt="reA" class="avatar">
+        <img src="https://i.pinimg.com/736x/5f/c7/af/5fc7af4745ad3f725b721e2828efb470.jpg" alt="Y" class="avatar">
 
         <p class="tagline">MODERATOR AND TESTER</p>
-        <h1 class="title">reA</h1>
+        <div class="title-wrap">
+          <svg class="title-y" viewBox="0 0 100 105" role="img" aria-label="Y">
+            <path
+              fill="#979fa8"
+              d="M14 14 L34 14 L38 22 L50 43 L62 22 L66 14 L86 14 L81 24 L61 56 L61 78 L66 86 L50 97 L34 86 L39 78 L39 56 L19 24 Z"
+            />
+          </svg>
+        </div>
 
         <p class="bio">
           Brazilian moderator and tester with experience in community moderation, staff management, and testing.<br>
@@ -293,9 +307,16 @@
 
       <!-- PORTFOLIO -->
       <section class="page" id="portfolioPage">
-        <img src="https://i.pinimg.com/736x/5f/c7/af/5fc7af4745ad3f725b721e2828efb470.jpg" alt="reA" class="avatar small">
+        <img src="https://i.pinimg.com/736x/5f/c7/af/5fc7af4745ad3f725b721e2828efb470.jpg" alt="Y" class="avatar small">
 
-        <h1 class="title">reA</h1>
+        <div class="title-wrap">
+          <svg class="title-y" viewBox="0 0 100 105" role="img" aria-label="Y">
+            <path
+              fill="#979fa8"
+              d="M14 14 L34 14 L38 22 L50 43 L62 22 L66 14 L86 14 L81 24 L61 56 L61 78 L66 86 L50 97 L34 86 L39 78 L39 56 L19 24 Z"
+            />
+          </svg>
+        </div>
 
         <p class="portfolio-intro">
           All the positions mentioned below can be questioned by anyone.<br>
